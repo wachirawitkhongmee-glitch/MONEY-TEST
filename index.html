@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บัญชีรายรับ-รายจ่าย (Money Tracker)</title>
+
+    <!-- Fonts: Sarabun for Thai support, Inter for Numbers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons: FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Charts: Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- App Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Auth Screen (Shown by default if not logged in) -->
+        <div id="auth-screen" class="screen active">
+            <div class="auth-card">
+                <div class="logo">
+                    <i class="fa-solid fa-wallet"></i>
+                    <h1>Money Tracker</h1>
+                    <p>ระบบบันทึกบัญชี & เก็บเงินกลุ่ม</p>
+                </div>
+                <div class="auth-form">
+                    <label>เข้าใช้งานในชื่อ</label>
+                    <input type="text" id="username-input" placeholder="พิมพ์ชื่อของคุณ (เช่น เดย์)">
+                    <button id="login-btn" class="btn btn-primary">เข้าใช้งาน</button>
+                    <div class="recent-users" id="recent-users-list">
+                        <!-- Recent users will be injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard (Hidden by default) -->
+        <div id="main-screen" class="screen">
+            <aside class="sidebar">
+                <div class="brand">
+                    <i class="fa-solid fa-wallet"></i>
+                    <span>Money Tracker</span>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar">D</div>
+                    <span id="user-name-display">Day</span>
+                    <button id="logout-btn" class="btn-icon"><i class="fa-solid fa-right-from-bracket"></i></button>
+                </div>
+                <nav>
+                    <button class="nav-item active" data-view="dashboard">
+                        <i class="fa-solid fa-chart-pie"></i> ภาพรวม
+                    </button>
+                    <button class="nav-item" data-view="transactions">
+                        <i class="fa-solid fa-list"></i> รายการ
+                    </button>
+                    <button class="nav-item" data-view="groups">
+                        <i class="fa-solid fa-users"></i> กลุ่มเก็บเงิน
+                    </button>
+                </nav>
+            </aside>
+
+            <main class="content">
+                <!-- Header -->
+                <header>
+                    <h2 id="page-title">ภาพรวม</h2>
+                    <div class="actions" id="header-actions">
+                        <!-- Dynamic Actions buttons -->
+                    </div>
+                </header>
+
+                <!-- Views Container -->
+                <div id="view-container">
+                    <!-- Dynamic Content will be rendered here -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Modals -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <!-- Dynamic Modal Content -->
+        </div>
+    </div>
+
+    <!-- App Logic -->
+    <script src="app.js"></script>
+</body>
+
+</html>
